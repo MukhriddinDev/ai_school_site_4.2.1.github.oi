@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /ai-school-site/
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /cabinet.html
+
+Sitemap: https://ai-school.uz/sitemap.xml

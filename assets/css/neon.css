@@ -1,0 +1,74 @@
+/* AI-School — Neon / Glass dizayn qatlami (style.css dan keyin yuklanadi) */
+:root {
+  --violet: #7C3AED; --blue: #3B82F6; --emerald: #10B981;
+  --neon: linear-gradient(90deg, #7C3AED, #3B82F6 55%, #10B981);
+  --gold: #8B5CF6; --gold-soft: #A78BFA; --cyan: #3B82F6;
+  --glow: 0 14px 44px rgba(124,58,237,.28);
+}
+:root[data-theme="dark"] {
+  --bg: #0B0F19; --surface: #111827; --surface-2: #172036;
+  --text: #EAF0FF; --muted: #A3B1CF; --line: rgba(148,163,184,.16); --link: #8FB4FF;
+  --glass: rgba(17,24,39,.55); --glass-line: rgba(139,92,246,.28);
+  --glow: 0 18px 50px rgba(124,58,237,.32);
+}
+:root:not([data-theme="dark"]) { --glass: rgba(255,255,255,.7); --glass-line: rgba(124,58,237,.18); --link: #4F46E5; }
+
+/* Glow Mesh — harakatlanuvchi nurli gradientlar (faqat transform: arzon) */
+body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; width: 60vmax; height: 60vmax; border-radius: 50%; will-change: transform; }
+body::before { left: -20vmax; top: -22vmax; background: radial-gradient(closest-side, rgba(124,58,237,.30), transparent); animation: mesh1 26s ease-in-out infinite alternate; }
+body::after { right: -22vmax; bottom: -24vmax; background: radial-gradient(closest-side, rgba(59,130,246,.26), transparent); animation: mesh2 32s ease-in-out infinite alternate; }
+:root:not([data-theme="dark"]) body::before { opacity: .45; } :root:not([data-theme="dark"]) body::after { opacity: .4; }
+@keyframes mesh1 { to { transform: translate(18vmax, 12vmax) scale(1.15); } }
+@keyframes mesh2 { to { transform: translate(-16vmax, -10vmax) scale(1.1); } }
+
+/* Sarlavha va hero */
+.hero, .phero { background: radial-gradient(900px 520px at 80% -10%, rgba(124,58,237,.55), transparent 60%), radial-gradient(760px 460px at 0% 110%, rgba(59,130,246,.42), transparent 58%), #0B0F19; }
+.hero h1, .phero h1 { background: linear-gradient(90deg, #fff 0%, #E2E8F0 45%, #C4B5FD 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 b, .hero h1 span.accent { color: transparent; background: var(--neon); -webkit-background-clip: text; background-clip: text; }
+.hero-photo { border-color: rgba(139,92,246,.7); box-shadow: 0 0 0 8px rgba(124,58,237,.14), 0 0 60px rgba(124,58,237,.35), 0 30px 70px rgba(0,0,0,.5); }
+.section h2::after { content: ""; display: block; width: 64px; height: 4px; margin-top: .7rem; border-radius: 4px; background: var(--neon); }
+.center h2::after { margin-inline: auto; }
+
+/* Header */
+.site-header { background: rgba(11,15,25,.9); border-bottom: 1px solid rgba(139,92,246,.28); }
+.brand b { color: #A78BFA; }
+.nav a:hover, .nav .nav-btn:hover, .has-sub.open > .nav-btn { background: rgba(124,58,237,.2); }
+.site-footer { background: #070A12; border-top: 1px solid rgba(139,92,246,.28); }
+
+/* Tugmalar */
+.btn { background: linear-gradient(135deg, #7C3AED, #5B5BF0); border-color: transparent; color: #fff; }
+.btn:hover { box-shadow: 0 0 28px rgba(124,58,237,.6); }
+.btn.ghost { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.28); }
+.btn.ghost:hover { background: rgba(255,255,255,.12); color: #fff; box-shadow: 0 0 22px rgba(59,130,246,.4); }
+.btn.dark { background: var(--surface-2); border: 1px solid var(--glass-line); }
+#toTop { background: linear-gradient(135deg, #7C3AED, #3B82F6); color: #fff; box-shadow: 0 0 24px rgba(124,58,237,.5); }
+#progress { background: var(--neon); }
+
+/* Shisha kartalar + 3D hover */
+.card, .stat { background: var(--glass); border: 1px solid var(--glass-line); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.card::before { background: var(--neon); }
+.card .cicon { background: linear-gradient(135deg, rgba(124,58,237,.9), rgba(59,130,246,.9)); color: #fff; box-shadow: 0 0 22px rgba(124,58,237,.45); }
+.card:hover, .stat:hover { border-color: rgba(139,92,246,.7); box-shadow: var(--glow); }
+.tilt { transform-style: preserve-3d; transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)); transition: transform .15s ease-out, box-shadow .35s, border-color .35s; }
+.tilt.tilting { --ty: -6px; }
+.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(167,139,250,.22), transparent 60%); }
+.tilt.tilting::after { opacity: 1; }
+.stat .n { background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root:not([data-theme="dark"]) .stat .n { color: transparent; }
+
+/* Paydo bo'lish: fade-up + stagger (main.js --d ni beradi) */
+.reveal { transform: translateY(34px) scale(.98); filter: blur(4px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s; }
+.reveal.is-in { filter: none; }
+.cards > .reveal:nth-child(2) { --d: .1s; } .cards > .reveal:nth-child(3) { --d: .2s; } .cards > .reveal:nth-child(4) { --d: .3s; }
+
+@media (max-width: 700px) {
+  body::before, body::after { animation: none; }
+  .card, .stat { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
+  .tilt { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+  .tilt, .reveal { transition: none; transform: none !important; filter: none; }
+}
+.reveal.is-in.tilt { transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)); }
+@media (max-width: 700px) { .reveal.is-in.tilt { transform: none !important; } }
